@@ -21,7 +21,7 @@ The callback runs synchronously during construction after decryption and session
 
 The callback marker is stored before invocation. A thrown exception propagates and skips the cleanup redirect. Reprocessing that response does not invoke the callback again. Runtime adapters persist the marker even on callback failure.
 
-This is at-most-once behavior per exchange, not a retry mechanism or a distributed exactly-once guarantee. Make external work idempotent and arrange application retries. The callback is synchronous for PHP parity: do not pass an `async` function. Queue asynchronous work through application infrastructure.
+The callback runs at most once per authentication exchange. Make external work idempotent and arrange retries in the application. Keep the callback synchronous; queue asynchronous work through application infrastructure.
 
 A new login exchange creates fresh session data and can invoke the callback again.
 

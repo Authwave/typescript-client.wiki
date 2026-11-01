@@ -18,7 +18,7 @@ Construction, login and logout can all redirect. Return bodies from Node.js and 
 
 Check deployment key, provider host and the token from the same exchange. A lost session, changed key or second concurrent login can make an old response unusable. The secret is 32 raw bytes, not base64-decoded data.
 
-Cipher failures raise `DecryptionFailureException`; `ResponseCipherDecryptionException` is declared for PHP compatibility but is not used by the authenticator. Log through application error handling without logging secrets or encrypted URLs and offer a fresh login.
+Cipher failures raise `DecryptionFailureException`; the authenticator does not throw `ResponseCipherDecryptionException`. Log through application error handling without logging secrets or encrypted URLs and offer a fresh login.
 
 ## Login returns to an unexpected page
 

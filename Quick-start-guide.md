@@ -2,17 +2,13 @@ In this guide we add login and a greeting to a small application. Every return r
 
 ## 1. Install the package
 
-The client requires Node.js 22 or later. From a local checkout:
+The client requires Node.js 22 or later. Install it in your application:
 
 ```bash
-cd ../typescript-client
-npm ci
-npm run build
-cd /path/to/application
-npm install /path/to/typescript-client
+npm install @authwave/typescript-client
 ```
 
-The package name is `@authwave/typescript-client`; this repository has not been published to npm. Its ESM exports include TypeScript declarations and also work from JavaScript.
+The package provides ESM exports with TypeScript declarations and works from both JavaScript and TypeScript.
 
 ## 2. Register the application
 

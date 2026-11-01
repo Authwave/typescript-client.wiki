@@ -12,7 +12,7 @@ The next request restores the user. Application code does not need to decrypt th
 
 ## The objects we work with
 
-`Authenticator` provides `login()`, `logout()`, `isLoggedIn()` and `getAuthUser()`. `AuthUser` is a read-only snapshot of ID, email and custom fields, not a live provider connection.
+`Authenticator` provides `login()`, `logout()`, `isLoggedIn()` and `getAuthUser()`. `AuthUser` is a read-only snapshot of ID and email, not a live provider connection.
 
 `SessionData`, `Token` and provider URI classes support the exchange. The runtime adapters supply request-scoped sessions and catch redirect signals. See [[Sessions and redirects]] and [[API reference]].
 

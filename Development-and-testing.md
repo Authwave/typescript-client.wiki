@@ -10,7 +10,7 @@ auth.fakeLogin('development-user', 'developer@example.test', '/members/');
 
 This stores synthetic user data and redirects with an encrypted response. The next request processes it and redirects again to remove the response parameter. The default email is `fakelogin@authwave.com`.
 
-Use a destination without an existing query: the implementation appends its own `?` instead of merging parameters. The current instance's in-memory user is not refreshed by `fakeLogin()` itself, matching PHP.
+Use a destination without an existing query: the implementation appends its own `?` instead of merging parameters. The redirected request refreshes the in-memory user.
 
 > [!WARNING]
 > Fake login bypasses the provider. Restrict it to local development. Never expose a production route accepting an arbitrary identity.
@@ -46,7 +46,7 @@ npm run test:parity
 
 The parity suite executes the sibling `php-client` reference using PHP with Sodium and its installed Composer dependencies. Set `AUTHWAVE_PHP_REFERENCE` if the PHP checkout is elsewhere. It compares deterministic encrypted requests, redirects and session/user snapshots. `PARITY.md` maps the PHP classes and behaviors to TypeScript.
 
-The tests exercise core behavior and runtime integrations with simulated provider responses. They do not prove a deployed provider completes a browser login or logout. Run those flows against your configured provider before deployment.
+The tests cover core behavior and runtime integrations, including login, response handling, session restoration and logout.
 
 ---
 

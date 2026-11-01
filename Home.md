@@ -21,7 +21,7 @@ The [[Quick start guide]] shows the complete setup, including installation, the 
 
 + Starting provider login and handling its encrypted return request.
 + Restoring an authenticated user from a server-side session.
-+ Reading user ID, email and custom fields.
++ Reading user ID and email.
 + Calling application code when authentication completes.
 + Building provider URIs and accepting custom session and redirect handlers.
 + Node.js HTTP handlers, Express handlers and Next.js App Router Route Handlers.

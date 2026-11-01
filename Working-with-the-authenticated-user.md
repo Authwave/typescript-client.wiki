@@ -17,17 +17,6 @@ const { id, email } = auth.getAuthUser();
 
 Use the provider ID to associate local records. Email can change. Both properties are read-only. Updating local application data does not update the provider.
 
-## Reading custom fields
-
-```typescript
-const displayName = user.getData('displayName') ?? 'Member';
-const fields = user.getKvp();
-```
-
-Missing fields return `null`. `getKvp()` returns a copy of all fields. They are supplied through the response's optional `kvp` value. The PHP reference currently accepts only JSON arrays for response `kvp`, rejecting named JSON objects; this port preserves that restriction. Directly constructed user objects accept named fields. See `PARITY.md` in the client repository.
-
-Escape values before inserting them into HTML; React text interpolation escapes them automatically.
-
 ## Keeping permissions in the application
 
 Login identifies a visitor. The application must still check access to each private record or action, for example by loading an order using both its ID and the authenticated user's ID.

@@ -28,11 +28,11 @@ const auth = new Authenticator({ clientKey, currentUriPath: requestPath, session
 
 `GlobalSessionContainer` (also exported as `SessionArrayWrapper`) wraps an explicitly supplied request-scoped record. Missing records raise `SessionNotStartedException`. It does not discover a process global or start sessions.
 
-Storage uses `SessionData.STORE_KEY`, whose value is `Authwave\SessionData`, matching the PHP class-name key. `Authenticator.SESSION_STORE_KEY` is retained but unused, as in PHP. JSON storage is supported through `SessionData.toJSON()/fromJSON()` and `Token.toJSON()/fromJSON()`. The built-in wrapper rehydrates JSON automatically. Custom containers must return actual `SessionData` instances.
+Storage uses `SessionData.STORE_KEY`, whose value is `Authwave\SessionData`. JSON storage is supported through `SessionData.toJSON()/fromJSON()` and `Token.toJSON()/fromJSON()`. The built-in wrapper rehydrates JSON automatically. Custom containers must return actual `SessionData` instances.
 
 ## Redirect behaviour
 
-`RedirectHandler.redirect(uri, code = 303)` throws `RedirectSignal`. This replaces PHP's header-and-exit behavior. Adapters catch it, persist sessions and send redirects. Constructors can throw this signal while processing a return response. Do not swallow it inside application handlers.
+`RedirectHandler.redirect(uri, code = 303)` throws `RedirectSignal`. Adapters catch it, persist sessions and send redirects. Constructors can throw this signal while processing a return response. Do not swallow it inside application handlers.
 
 Custom handlers may override `redirect(uri: UriLike, code = 303): void`. Production handlers should transfer control out of the request. Tests can record destinations and return normally.
 

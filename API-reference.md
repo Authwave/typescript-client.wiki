@@ -28,7 +28,7 @@ new Authenticator({
 
 ## AuthUser
 
-`new AuthUser(id: string, email: string, kvp: Fields = {})` exposes read-only `id` and `email`, `getData(key): string \| null`, and `getKvp(): Fields`. Fields are copied. `User` remains a deprecated subclass.
+`new AuthUser(id: string, email: string)` exposes read-only `id` and `email`. `User` remains a deprecated subclass.
 
 ## Session and redirect contracts
 
@@ -36,21 +36,21 @@ new Authenticator({
 
 `RedirectHandler.redirect(uri: UriLike, code = 303): void` throws `RedirectSignal`, exposing `uri` and `code`. Adapters save and send it.
 
-`new SessionData(token = null, data = null, returnQuery = null)` exposes `getToken()`, `getData()`, `getReturnQuery()`, `hasInvokedAuthenticationCallback()` and `markAuthenticationCallbackInvoked()`. Missing token/data throws `NotLoggedInException`. `toJSON()/fromJSON()` support server-side persistence. `SessionData.STORE_KEY` matches PHP's `Authwave\SessionData` key.
+`new SessionData(token = null, data = null, returnQuery = null)` exposes `getToken()`, `getData()`, `getReturnQuery()`, `hasInvokedAuthenticationCallback()` and `markAuthenticationCallbackInvoked()`. Missing token/data throws `NotLoggedInException`. `toJSON()/fromJSON()` support server-side persistence. `SessionData.STORE_KEY` is `Authwave\SessionData`.
 
 ## Supporting exchange objects
 
 `new Token(secret, sessionIv = new InitVector(), iv = new InitVector())` exposes `getIv()`, `getSecretIv()`, `generateRequestCipher(message = ''): CipherText`, and `decode(base64cipher): UserResponseData`.
 
-The low-level decoder uses the request IV and accepts `uuid` or `id` with a JSON `fields` array, matching PHP's `is_array` check. Normal authentication instead uses the session IV and `id`, `email`, optional `kvp`. The reference also requires response `kvp` to be a JSON array; object-valued `kvp` raises `TypeError` in both implementations. Do not substitute the decoder for the main flow.
+The low-level decoder uses the request IV and accepts `uuid` or `id`. Normal authentication uses the session IV and `id`, `email`. Use the authenticator for the normal login flow.
 
-`InitVector` exposes `getBytes()`, immutable-style `withBytes()` and base64 `toString()`. `CipherText` exposes `getBytes()` and base64 `toString()`. The implementation uses XSalsa20-Poly1305 secretbox, matching PHP Sodium.
+`InitVector` exposes `getBytes()`, immutable-style `withBytes()` and base64 `toString()`. `CipherText` exposes `getBytes()` and base64 `toString()`. Encryption uses XSalsa20-Poly1305 secretbox.
 
 `Uri` preserves relative paths and raw query strings. It exposes `getQuery()`, `getPath()`, `getHost()`, `getScheme()`, `getPort()`, `withQuery()`, `withoutQueryValue()` and `toString()`. `UriLike` is a string or an object with `toString()`, including `URL`.
 
-`LoginUri(token, currentPath, deploymentId, baseRemoteUri?)`, `LogoutUri(token, currentPath, deploymentId, baseRemoteUri?, redirectTo?)`, and `AdminUri(baseRemoteUri)` extend `BaseProviderUri`. URI constants and the HTTPS restrictions match PHP.
+`LoginUri(token, currentPath, deploymentId, baseRemoteUri?)`, `LogoutUri(token, currentPath, deploymentId, baseRemoteUri?, redirectTo?)`, and `AdminUri(baseRemoteUri)` extend `BaseProviderUri`. See [[Provider configuration and return URIs]] for URI parameters and HTTPS requirements.
 
-`UserResponseData(id, email, kvp = {}, message = null)` exposes `getId()`, `getEmail()`, `getField()` and `getAllFields()`. Its base `BaseResponseData` exposes `getMessage()`.
+`UserResponseData(id, email, message = null)` exposes `getId()` and `getEmail()`. Its base `BaseResponseData` exposes `getMessage()`.
 
 ## Exceptions
 
